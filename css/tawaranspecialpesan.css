@@ -87,8 +87,45 @@ body {
 
 /*object*/
 
-.gambar img {
+/* Main image styling */
+.main-image {
+    margin-top: 80px;
+    position: relative;
+}
+
+.gambar-img {
     width: 100%;
-    height: 200px;
+    height: 80vh;
     object-fit: cover;
+}
+.gambar-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .navbar-logo {
+        font-size: 2rem;
+    }
+
+    .navbar-nav a {
+        font-size: 1rem;
+    }
+
+    .gambar-img {
+        height: 60vh;
+    }
 }
