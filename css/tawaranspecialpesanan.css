@@ -37,7 +37,7 @@ body {
 .navbar .navbar-logo {
     font-size: 2rem;
     font-weight: 700;
-    color: #000;
+    color: #000000;
     font-family: "Playfair Display", serif;
     font-style: italic;
 }
@@ -47,7 +47,7 @@ body {
 }
 
 .navbar .navbar-nav a {
-    color: #000;
+    color: #000000;
     display: inline-block;
     font-size: 1rem;
     margin: 0 1rem;
@@ -71,7 +71,7 @@ body {
 }
 
 .navbar .navbar-extra a {
-    color: #000;
+    color: #000000;
     margin: 0 0.5rem;
 }
 
@@ -92,8 +92,19 @@ body {
 
 #object1 {
     padding: 20px;
+    margin-top: 10rem;
+}
+
+#object1 h2{
+    padding: 20px;
     text-align: center;
 }
+#object1 p{
+    padding: 150x;
+    text-align: center;
+}
+
+
 
 .reservation-result {
     background-color: white;
@@ -104,9 +115,11 @@ body {
     margin: 20px auto;
 }
 
-.hotel-detail img {
-    max-width: 100%;
-    border-radius: 8px;
+
+#img-pesan,
+#hotel-detail {
+    display: flex;
+    flex-direction: column;  /* Menata data dan jarak dalam kolom */
 }
 
 /* Footer */
@@ -181,13 +194,15 @@ body {
     box-sizing: border-box;
 }
 
-/* Responsiveness */
+/* Responsivitas */
 @media (max-width: 768px) {
     .copyright {
         font-size: 0.9rem;
         padding: 0.8rem 0;
     }
+}
 
+@media (max-width: 768px) {
     .footer {
         flex-direction: column;
         align-items: center;
@@ -204,36 +219,6 @@ body {
 
     .footer .copyright {
         margin-top: 1rem;
-    }
-
-    .navbar .navbar-nav {
-        position: absolute;
-        top: 100%;
-        right: -100%;
-        background-color: #1b4a30;
-        width: 30rem;
-        height: 100vh;
-        transition: 0.3s;
-    }
-
-    .navbar .navbar-nav.active {
-        right: 0;
-    }
-
-    .navbar .navbar-nav a {
-        color: var(--bg);
-        display: block;
-        margin: 1.5rem;
-        padding: 0.5rem;
-        font-size: 2rem;
-    }
-
-    .navbar .navbar-nav a::after {
-        transform-origin: 0 0;
-    }
-
-    .navbar .navbar-nav a:hover::after {
-        transform: scaleX(0.2);
     }
 }
 
@@ -282,6 +267,30 @@ body {
 
     .navbar .navbar-nav a:hover::after {
         transform: scaleX(0.2);
+    }
+
+    .about .row {
+        flex-wrap: wrap;
+    }
+
+    .about .row .about-img img {
+        height: 24rem;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .about .row .content {
+        padding: 0;
+    }
+
+    .about .row .content h3 {
+        margin-top: 1rem;
+        font-size: 2rem;
+    }
+
+    .about .row .content p {
+        font-size: 1.6rem;
+        line-height: 1.8;
     }
 }
 

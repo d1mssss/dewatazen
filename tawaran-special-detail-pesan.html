@@ -44,20 +44,32 @@
         </div>
     </nav>
 <!-- object -->
-
-<div id="object1">
-    <div class="reservation-result">
-        <h2>Hasil Reservasi Terkirim ke Email!</h2>
-        <p>Check email anda secara berkala.</p>
-        <div class="hotel-detail">
-            <h3>Akomodasi: <span id="hotel-name"></span></h3>
-            <p>Harga: <span id="hotel-price"></span></p>
-            <p>Status: <span id="hotel-status"></span></p>
-            <p>Keterangan: <span id="hotel-description"></span></p>
-            <img id="hotel-image" alt="Hotel Image" />
+        <div id="object1">
+            <div>
+                <img id="hotel-image" src="" alt="Hotel Image" />
+                <h2 id="hotel-name"></h2>
+                <p id="hotel-location"></p>
+                <p id="hotel-price"></p>
+            </div>
         </div>
-    </div>
-</div>
+
+
+        <script>
+            window.onload = function() {
+                // Menangkap data dari query string di URL
+                const params = new URLSearchParams(window.location.search);
+                const name = params.get('name');
+                const location = params.get('location');
+                const price = params.get('price');
+                const status = params.get('status') || 'Terkirim';
+                
+                // Menampilkan data pada elemen HTML
+                document.getElementById('hotel-name').textContent = name || 'Nama Tidak Ditemukan';
+                document.getElementById('hotel-price').textContent = price || 'Harga Tidak Ditemukan';
+                document.getElementById('hotel-status').textContent = status;
+            };
+        </script>
+
 
 <!-- footer start -->
 <footer class="footer"> 
@@ -92,5 +104,29 @@
         © 2024 Dewata Zen. All right reserved 
     </div>
     <!-- footer end -->
+    
+    <script>
+    feather.replace();
+    function redirectToPage1(button) {
+        const itemElement = button.closest('.item');
+        if (itemElement) {
+            const id = itemElement.getAttribute('data-id');
+            const name = encodeURIComponent(itemElement.getAttribute('data-name'));
+            const location = encodeURIComponent(itemElement.getAttribute('data-location'));
+            const price = itemElement.getAttribute('data-price');
+            const url2 = `tawaran-special-detail-pesan.html?id=${id}&name=${name}&location=${location}&price=${price}`;
+            window.location.href = url2;
+        } else {
+            alert('Detail tidak ditemukan!');
+        }
+    }
+</script>
+
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
 </body>
 </html>

@@ -145,29 +145,16 @@
                     <label for="restoran">Restoran</label>
                 </div>
                 <div>
-                    <input type="checkbox" id="spa" name="spa">
-                    <label for="spa">Spa</label>
-                </div>
-                <div>
                     <input type="checkbox" id="restoran" name="restoran">
                     <label for="restoran">Restoran</label>
                 </div>
-                <div>
-                    <input type="checkbox" id="spa" name="spa">
-                    <label for="spa">Spa</label>
-                </div>
             </div>
-            
         </div>
     </div>
 
     <div class="button-container">
-        <button id="pesanSekarang" onclick="window.location.href='tawaran-special-detail-pesan.html';" >Pesan Sekarang</button>
+        <button id="pesanSekarang" onclick="window.location.href='tawaran-special-detail-pesan.html';">Pesan Sekarang</button>
     </div>
-
-
-
-    
 
 
     <script>
@@ -231,28 +218,31 @@
     <!-- footer end -->
     
     <!-- plugin -->
+    
+
     <script>
-        // Fungsi redirect untuk mengarahkan ke halaman detail
-        function redirectToPage(button) {
-        const itemElement = button.closest('.item');
-        if (itemElement) {
-            const id = itemElement.getAttribute('data-id');
-            const name = encodeURIComponent(itemElement.getAttribute('data-name'));
-            const location = encodeURIComponent(itemElement.getAttribute('data-location'));
-            const price = itemElement.getAttribute('data-price');
-            const url = `tawaran-special-pesan.html?id=${id}&name=${name}&location=${location}&price=${price}`;
-            window.location.href = url;
-        } else {
-            alert('Detail tidak ditemukan!');
-        }
-        }
-        feather.replace();
-    </script>
-    <script src="js/script.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        AOS.init();
-    </script>
+            // Fungsi redirect untuk mengarahkan ke halaman detail
+            function redirectToPage(button) {
+            const itemElement = button.closest('.item');
+            if (itemElement) {
+                const id = itemElement.getAttribute('data-id');
+                const name = encodeURIComponent(itemElement.getAttribute('data-name'));
+                const location = encodeURIComponent(itemElement.getAttribute('data-location'));
+                const price = itemElement.getAttribute('data-price');
+                const url = `tawaran-special-detail-pesan.html?id=${id}&name=${name}&location=${location}&price=${price}`;
+                window.location.href = url;
+            } else {
+                alert('Detail tidak ditemukan!');
+            }
+            }
+            feather.replace();
+        </script>
+        <script src="js/script.js"></script>
+        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+        <script>
+            AOS.init();
+        </script>
+
 
 
 </body>

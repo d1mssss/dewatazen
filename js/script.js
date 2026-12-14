@@ -15,79 +15,8 @@ document.addEventListener("click", function (e) {
 });
 
 // tawaran spesial 
-feather.replace();
 
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const items = document.querySelectorAll('.item');
-
-            filterButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const category = button.getAttribute('data-category');
-                    items.forEach(item => {
-                        if (category === 'semua' || item.classList.contains(category)) {
-                            item.style.display = 'block';
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    });
-                });
-            });
-
-          
-            // Fungsi redirect untuk mengarahkan ke halaman detail
-            function redirectToPage(button) {
-            const itemElement = button.closest('.item');
-            if (itemElement) {
-                const id = itemElement.getAttribute('data-id');
-                const name = encodeURIComponent(itemElement.getAttribute('data-name'));
-                const location = encodeURIComponent(itemElement.getAttribute('data-location'));
-                const price = itemElement.getAttribute('data-price');
-                const url = `tawaran-special-pesan.html?id=${id}&name=${name}&location=${location}&price=${price}`;
-                window.location.href = url;
-            } else {
-                alert('Detail tidak ditemukan!');
-            }
-            }
-            feather.replace();
-      
-        src="js/script.js"
-        src="https://unpkg.com/aos@next/dist/aos.js"
-        
-            AOS.init();
-
-
-
-            // Fungsi untuk membaca parameter dari URL
-        function getQueryParams() {
-        const params = new URLSearchParams(window.location.search);
-        return {
-            id: params.get('id'),
-            name: params.get('name'),
-            location: params.get('location'),
-            price: params.get('price')
-        };
-        }
-        const images = {
-            1: 'img/tawaran-spesial/hotel1.jpg', 
-            2: 'img/tawaran-spesial/hotel2.jpg'  
-        };
-    
-    
-        const params = getQueryParams();
-    
-        document.getElementById('hotel-image').src = images[params.id] || 'img/default.jpg';
-        document.getElementById('hotel-name').textContent = params.name || 'Hotel Default';
-        document.getElementById('hotel-location').textContent = params.location || 'Lokasi Tidak Diketahui';
-        document.getElementById('hotel-price').textContent = params.price || 'Harga Tidak Diketahui';
-        
-        
-
-        function showSelected() {
-            const dropdown = document.getElementById("dropdown");
-            alert("Anda memilih: " + dropdown.value);
-        }
-
-const fasilitas = ['Wi-Fi', 'Parkir', 'Kolam Renang', 'Sarapan', 'Restoran', 'Spa'];
+const fasilitas = [];
 const container = document.querySelector('.checkbox-container');
 fasilitas.forEach(facility => {
     container.innerHTML += `
@@ -106,18 +35,77 @@ document.querySelectorAll('.navbar-nav a').forEach(link => {
 
 
 // Ambil semua elemen radio button
-// Ambil semua elemen radio button
 const radioButtons = document.querySelectorAll('input[type="radio"]');
 
-// Tambahkan event listener ke setiap radio button
+// Tambahkan event listener untuk menangani klik dua kali
 radioButtons.forEach((radio) => {
-  radio.addEventListener('click', function () {
-    // Jika tombol sudah dalam kondisi "checked", maka hilangkan centang
-    if (this.checked) {
-      this.checked = false;
+  let lastClickTime = 0; // Waktu klik terakhir
+
+  radio.addEventListener('click', function (e) {
+    const currentTime = new Date().getTime(); // Waktu klik saat ini
+
+    // Jika waktu klik kurang dari 500ms sejak klik terakhir, reset radio
+    if (currentTime - lastClickTime < 500) {
+      e.preventDefault(); // Mencegah perubahan status radio
+      this.checked = false; // Reset status checked
     }
+
+    lastClickTime = currentTime; // Perbarui waktu klik terakhir
   });
 });
+
+window.onload = function() {
+  // Menangkap data dari query string di URL
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name');
+  const location = params.get('location');
+  const price = params.get('price');
+  const status = params.get('status') || 'Terkirim';
+  
+  // Menampilkan data pada elemen HTML
+  document.getElementById('hotel-name').textContent = name || 'Nama Tidak Ditemukan';
+  document.getElementById('hotel-location').textContent = location || 'Lokasi Tidak Ditemukan';
+  document.getElementById('hotel-price').textContent = price || 'Harga Tidak Ditemukan';
+};
+
+const url2 = `tawaran-special-detail-pesan.html?id=${id}&name=${name}&location=${location}&price=${price}`;
+window.location.href = url2;
+
+const itemElement = button.closest('.item');
+const id = itemElement.getAttribute('data-id');
+const name = encodeURIComponent(itemElement.getAttribute('data-name'));
+const location = encodeURIComponent(itemElement.getAttribute('data-location'));
+const price = itemElement.getAttribute('data-price');
+
+console.log(name, location, price);  // Untuk melihat apakah data terambil dengan benar
+
+
+window.onload = function() {
+  // Menangkap data dari query string di URL
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name');
+  const location = params.get('location');
+  const price = params.get('price');
+  const description = params.get('description'); // Misalnya menambahkan deskripsi
+
+  // Menampilkan data pada elemen HTML
+  if (name) {
+    document.getElementById('hotel-name').textContent = "Nama Hotel: " + name;
+  }
+  if (location) {
+    document.getElementById('hotel-location').textContent = "Lokasi: " + location;
+  }
+  if (price) {
+    document.getElementById('hotel-price').textContent = "Harga: " + price;
+  }
+  if (description) {
+    document.getElementById('hotel-description').textContent = "Keterangan: " + description;
+  }
+};
+
+
+
+// Fungsi untuk membaca parameter dari URL
 
 
 
